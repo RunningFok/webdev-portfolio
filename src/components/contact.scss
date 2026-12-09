@@ -82,12 +82,14 @@ body {
   display: block;
 }
 
-#github-section {
+#github-section,
+#linkedin-section {
   padding-top: 1.5em;
   cursor: pointer;
 }
 
-#github-section button {
+#github-section button,
+#linkedin-section button {
   background-color: #eff5f5;
   border: none;
   outline: none;
