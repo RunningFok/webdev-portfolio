@@ -1,5 +1,6 @@
 import "./about.scss";
 import "./ProgramIcons";
+import ClientLogos from "./ClientLogos";
 import { useEffect, useRef } from "react";
 // import { useInView } from "react-intersection-observer";
 
@@ -25,20 +26,24 @@ import {
   Sass,
   Solidity,
   GoogleCloud,
-  // PostgreSQL,
+  PostgreSQL,
   Prisma,
   Vercel,
   Netlify,
   Shopify,
   Stripe,
-  Hardhat,
   FramerMotion,
   HTML,
   CSS,
   PHP,
   Laravel,
   Docker,
-  Postman
+  Postman,
+  Vue,
+  AWS,
+  Flutter,
+  Expo,
+  Supabase
 } from "./ProgramIcons";
 
 const aboutVariants: Variants = {
@@ -104,6 +109,12 @@ const techVariants: Variants = {
 
 export default function About() {
   const programList = [
+    <AWS />,
+    <Flutter />,
+    <Expo />,
+    <Supabase />,
+    <PostgreSQL />,
+    <Vue />,
     <Stripe />,
     <GoogleCloud />,
     <Postman />,
@@ -129,7 +140,6 @@ export default function About() {
     <Hydrogen />,
     <NodeJS />,
     <Laravel />,
-    <Hardhat />,
     <MySQL />,
     <MongoDB />,
     <Firebase />,
@@ -168,17 +178,15 @@ export default function About() {
         initial={"hidden"}
         animate={contentControl}
       >
-        I am a software developer based in Hong Kong, specializing in creating robust and user-friendly web and mobile applications,
-        leveraging a diverse skill set that includes frontend and backend development, client management, and e-commerce solutions.
-        Having worked across various sectors including e-commerce, insurance, F&B, and government, I understand the unique challenges different sectors present.
+        I am a Software Engineer based in Hong Kong with 3+ years of hands-on experience shipping production web and cross-platform mobile applications (React, Next.js, React Native / Expo, Flutter, Node.js, Laravel).
+        I have delivered software for government, insurance, F&amp;B, and luxury retail clients — including HKSAR C&amp;SD, McDonald's, FWD MAX, Chanel, Hula, and Marzoni — and hold both AWS Certified Solutions Architect and Developer – Associate certifications.
         <br />
         <br/>
-        Having transitioned from a unique background of competing and coaching in combat sports professionally for over 10 years, 
-        I bring a strong sense of discipline and work ethic into every project. 
-        These experiences have given me valuable skills in communication, relationship building, and adaptability. 
+        Having transitioned from competing and coaching in combat sports professionally for over 10 years, 
+        I bring discipline, calm execution under tight deadlines, and strong client-facing communication into every project.
         <br />
         <br />
-        I am driven to use these qualities, alongside my growing technical expertise, to build impactful software solutions and contribute meaningfully to dynamic development teams.      </motion.p>
+        Fluent in English, Cantonese, and Mandarin, I enjoy owning features end-to-end — from clean UI and mobile UX to APIs, cloud deployments, and production support.      </motion.p>
       <motion.div
         className="programs"
         variants={techVariants}
@@ -193,6 +201,20 @@ export default function About() {
         <h1 id="program-title">Techs Used </h1>
         <div className="program-list">{programList}</div>
         <div className="program-list">{programList}</div>
+      </motion.div>
+      <motion.div
+        className="clients-section"
+        variants={techVariants}
+        initial={"hidden"}
+        animate={techControl}
+        transition={{
+          type: "all",
+          bounce: 0.4,
+          duration: 1,
+        }}
+      >
+        <h1 id="client-title">Clients &amp; Brands</h1>
+        <ClientLogos />
       </motion.div>
     </div>
   );
