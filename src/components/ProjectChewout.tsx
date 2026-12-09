@@ -153,7 +153,7 @@ export default function ProjectChewout() {
     return (
       <motion.div style={y} className="screenshots-section non-top-projects">
         <div className="screenshot-container">
-          <p className="resolution-tag">montitor</p>
+          <p className="resolution-tag">monitor</p>
           <img src={monitorLanding} alt="Monitor" className="monitor" />
         </div>{" "}
         <div className="screenshot-container">
@@ -198,8 +198,8 @@ export default function ProjectChewout() {
               initial={"hidden"}
               animate={descriptiontControl}
             >
-              A Timeout inspired travel blog on the lifely island of Cheung Chau
-              ("長洲"). The people are nice, food are great and no cars to honk
+              A Timeout inspired travel blog on the lively island of Cheung Chau
+              ("長洲"). The people are nice, the food is great and no cars to honk
               at you, 10/10 would recommend. <br />
               There are three categories of content you can explore on this
               site: <b>things to do</b>, <b>food</b> and <b>hotels</b>. If you

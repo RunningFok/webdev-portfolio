@@ -1,10 +1,9 @@
 import { useEffect, useRef } from "react";
 
 import { motion, useAnimation, useInView, Variants } from "framer-motion";
-import ProjectChewout from "./ProjectChewout";
+import ProjectFeaturedWork from "./ProjectFeaturedWork";
+// import ProjectChewout from "./ProjectChewout";
 import ProjectGoodKick from "./ProjectGoodKick";
-// import ProjectKannaKitchen from "./ProjectKannaKitchen";
-import ProjectForEverActive from "./ProjectForEverActive";
 import ProjectWordle from "./ProjectWordle";
 import ProjectKohiStore from "./ProjectKohiStore";
 import "./projects.scss";
@@ -25,6 +24,37 @@ const projectsTitleVariants: Variants = {
     },
   },
 };
+
+function AnimatedGroupHeading({
+  className,
+  children,
+}: {
+  className: string;
+  children: React.ReactNode;
+}) {
+  const headingRef = useRef(null);
+  const headingInView = useInView(headingRef, { once: true });
+  const headingControl = useAnimation();
+
+  useEffect(() => {
+    if (headingInView) {
+      headingControl.start("visible");
+    }
+  }, [headingInView, headingControl]);
+
+  return (
+    <div ref={headingRef}>
+      <motion.h2
+        className={className}
+        initial="hidden"
+        animate={headingControl}
+        variants={projectsTitleVariants}
+      >
+        {children}
+      </motion.h2>
+    </div>
+  );
+}
 
 export default function Projects() {
   const ref = useRef(null);
@@ -48,12 +78,17 @@ export default function Projects() {
       >
         Projects
       </motion.h1>
+      <AnimatedGroupHeading className="projects-group-heading">
+        Client &amp; Freelance Work
+      </AnimatedGroupHeading>
+      <ProjectFeaturedWork />
+      <AnimatedGroupHeading className="projects-group-heading projects-group-heading--personal">
+        Personal Projects &mdash; Live Demos
+      </AnimatedGroupHeading>
       <ProjectKohiStore />
       <ProjectWordle />
       <ProjectGoodKick />
-      <ProjectChewout />
-      {/* <ProjectKannaKitchen /> */}
-      <ProjectForEverActive />
+      {/* <ProjectChewout /> */}
     </div>
   );
 }

@@ -12,14 +12,14 @@ body {
 
 #projects {
   // height: 100vh;
-  margin-top: 10%;
+  margin-top: 2rem;
 }
 
 #projects-title {
   // font-family: "Barriecito", cursive;
   font-family: "Bungee Shade", sans-serif;
   font-size: 2em;
-  padding-top: 10vh;
+  padding-top: 2rem;
   margin-bottom: 0vh;
   display: block;
   overflow: auto;
@@ -29,13 +29,14 @@ body {
 
 @media only screen and (min-width: 768px) {
   #projects {
-    margin-top: 10vh;
+    margin-top: 2.5rem;
   }
 }
 
 @media only screen and (min-width: 1080px) {
   #projects {
-    padding-top: 8vh;
+    padding-top: 2rem;
+    margin-top: 2rem;
   }
   #projects-title {
     padding-top: 0vh;
@@ -45,12 +46,40 @@ body {
 
 @media only screen and (min-width: 1530px) {
   #projects {
-    padding-top: 20vh;
-    margin-top: 0vh;
+    padding-top: 3rem;
+    margin-top: 2rem;
   }
   #projects-title {
     margin-top: 0vh;
     padding-top: 0vh;
     font-size: 3em;
+  }
+}
+
+.projects-group-heading {
+  font-family: "Roboto Mono", monospace;
+  font-size: 0.95em;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #0b2b26;
+  border-bottom: 2px solid #0b2b26;
+  padding-bottom: 0.45rem;
+  margin: 2rem 0 2rem 0;
+  max-width: 85vw;
+
+  &--personal {
+    margin-top: 12rem;
+    margin-bottom: 2.5rem;
+  }
+}
+
+@media only screen and (min-width: 1080px) {
+  .projects-group-heading {
+    font-size: 1.15em;
+
+    &--personal {
+      margin-top: 15rem;
+    }
   }
 }
