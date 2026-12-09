@@ -50,26 +50,26 @@ const PixelBigCactus = () => (
 const PixelError404 = () => (
   <svg viewBox="0 0 42 32" width="76" height="60" aria-hidden="true">
     {/* Window frame */}
-    <rect x="1" y="1" width="40" height="30" fill="#ffffff" stroke="#0b2b26" strokeWidth="2" />
+    <rect x="1" y="1" width="40" height="30" fill="#ffffff" stroke="#1971c2" strokeWidth="2" />
     {/* Title bar */}
-    <rect x="1" y="1" width="40" height="7" fill="#0b2b26" />
-    <rect x="4" y="3" width="3" height="3" fill="#eff5f5" />
-    <rect x="9" y="3" width="3" height="3" fill="#eff5f5" />
-    <rect x="35" y="3" width="3" height="3" fill="#d9534f" />
+    <rect x="1" y="1" width="40" height="7" fill="#1971c2" />
+    <rect x="4" y="3" width="3" height="3" fill="#d0ebff" />
+    <rect x="9" y="3" width="3" height="3" fill="#d0ebff" />
+    <rect x="35" y="3" width="3" height="3" fill="#ff6b6b" />
     {/* Pixel "404" */}
     {/* First 4 */}
-    <rect x="5" y="12" width="2" height="7" fill="#0b2b26" />
-    <rect x="5" y="17" width="8" height="2" fill="#0b2b26" />
-    <rect x="11" y="12" width="2" height="14" fill="#0b2b26" />
+    <rect x="5" y="12" width="2" height="7" fill="#1864ab" />
+    <rect x="5" y="17" width="8" height="2" fill="#1864ab" />
+    <rect x="11" y="12" width="2" height="14" fill="#1864ab" />
     {/* 0 */}
-    <rect x="17" y="12" width="8" height="2" fill="#0b2b26" />
-    <rect x="17" y="24" width="8" height="2" fill="#0b2b26" />
-    <rect x="17" y="12" width="2" height="14" fill="#0b2b26" />
-    <rect x="23" y="12" width="2" height="14" fill="#0b2b26" />
+    <rect x="17" y="12" width="8" height="2" fill="#1864ab" />
+    <rect x="17" y="24" width="8" height="2" fill="#1864ab" />
+    <rect x="17" y="12" width="2" height="14" fill="#1864ab" />
+    <rect x="23" y="12" width="2" height="14" fill="#1864ab" />
     {/* Second 4 */}
-    <rect x="29" y="12" width="2" height="7" fill="#0b2b26" />
-    <rect x="29" y="17" width="8" height="2" fill="#0b2b26" />
-    <rect x="35" y="12" width="2" height="14" fill="#0b2b26" />
+    <rect x="29" y="12" width="2" height="7" fill="#1864ab" />
+    <rect x="29" y="17" width="8" height="2" fill="#1864ab" />
+    <rect x="35" y="12" width="2" height="14" fill="#1864ab" />
   </svg>
 );
 
@@ -81,37 +81,37 @@ const PixelServerFire = () => (
     <rect x="17" y="5" width="5" height="6" fill="#e8590c" />
     <rect x="11" y="7" width="8" height="6" fill="#f59f00" />
     <rect x="13" y="9" width="4" height="4" fill="#ffe066" />
-    {/* Server rack chassis */}
-    <rect x="4" y="13" width="24" height="30" fill="#0b2b26" />
-    <rect x="6" y="16" width="20" height="6" fill="#445D48" />
-    <rect x="6" y="25" width="20" height="6" fill="#445D48" />
-    <rect x="6" y="34" width="20" height="6" fill="#445D48" />
+    {/* Server rack chassis (grey) */}
+    <rect x="4" y="13" width="24" height="30" fill="#495057" />
+    <rect x="6" y="16" width="20" height="6" fill="#868e96" />
+    <rect x="6" y="25" width="20" height="6" fill="#868e96" />
+    <rect x="6" y="34" width="20" height="6" fill="#868e96" />
     {/* Status LEDs */}
     <rect x="8" y="18" width="2" height="2" fill="#ff6b6b" />
     <rect x="12" y="18" width="2" height="2" fill="#ffe066" />
     <rect x="8" y="27" width="2" height="2" fill="#ff6b6b" />
     <rect x="8" y="36" width="2" height="2" fill="#51cf66" />
     {/* Vents */}
-    <rect x="18" y="18" width="6" height="2" fill="#0b2b26" />
-    <rect x="18" y="27" width="6" height="2" fill="#0b2b26" />
-    <rect x="18" y="36" width="6" height="2" fill="#0b2b26" />
+    <rect x="18" y="18" width="6" height="2" fill="#343a40" />
+    <rect x="18" y="27" width="6" height="2" fill="#343a40" />
+    <rect x="18" y="36" width="6" height="2" fill="#343a40" />
   </svg>
 );
 
 const PixelHeavyBag = () => (
   <svg viewBox="0 0 26 46" width="48" height="86" aria-hidden="true">
     {/* Hanging chain & ring */}
-    <rect x="11" y="1" width="4" height="3" fill="#445D48" />
-    <rect x="9" y="4" width="2" height="6" fill="#445D48" />
-    <rect x="15" y="4" width="2" height="6" fill="#445D48" />
-    {/* Bag body */}
-    <rect x="5" y="10" width="16" height="34" fill="#0b2b26" />
-    <rect x="7" y="10" width="3" height="34" fill="#18473f" />
+    <rect x="11" y="1" width="4" height="3" fill="#6c757d" />
+    <rect x="9" y="4" width="2" height="6" fill="#6c757d" />
+    <rect x="15" y="4" width="2" height="6" fill="#6c757d" />
+    {/* Red bag body */}
+    <rect x="5" y="10" width="16" height="34" fill="#c92a2a" />
+    <rect x="7" y="10" width="3" height="34" fill="#fa5252" />
     {/* Target band */}
-    <rect x="5" y="20" width="16" height="6" fill="#c92a2a" />
-    <rect x="7" y="22" width="12" height="2" fill="#eff5f5" />
+    <rect x="5" y="20" width="16" height="6" fill="#212529" />
+    <rect x="7" y="22" width="12" height="2" fill="#ffffff" />
     {/* Bottom cap */}
-    <rect x="7" y="44" width="12" height="2" fill="#0b2b26" />
+    <rect x="7" y="44" width="12" height="2" fill="#861919" />
   </svg>
 );
 
