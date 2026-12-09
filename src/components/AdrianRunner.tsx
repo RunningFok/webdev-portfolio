@@ -1,0 +1,402 @@
+import { useCallback, useEffect, useRef, useState } from "react";
+
+type ObstacleKind = "big-cactus" | "error-404" | "server-fire" | "heavy-bag";
+
+interface Obstacle {
+  id: number;
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  rot: number;
+  vrot: number;
+  kicked: boolean;
+  width: number;
+  height: number;
+  kind: ObstacleKind;
+}
+
+interface AdrianRunnerProps {
+  avatar: JSX.Element;
+}
+
+const GRAVITY = -2800; // px/s^2
+const JUMP_VELOCITY = 1120; // px/s
+const BASE_SPEED = 380; // px/s
+const MAX_SPEED = 780;
+
+const OBSTACLE_SPECS: Array<{ kind: ObstacleKind; width: number; height: number }> = [
+  { kind: "big-cactus", width: 64, height: 88 },
+  { kind: "error-404", width: 76, height: 60 },
+  { kind: "server-fire", width: 60, height: 82 },
+  { kind: "heavy-bag", width: 48, height: 86 },
+];
+
+const PixelBigCactus = () => (
+  <svg viewBox="0 0 36 48" width="64" height="88" aria-hidden="true">
+    {/* Tall main cactus */}
+    <rect x="11" y="2" width="7" height="46" fill="#0b2b26" />
+    <rect x="3" y="12" width="5" height="14" fill="#0b2b26" />
+    <rect x="5" y="22" width="7" height="4" fill="#0b2b26" />
+    <rect x="20" y="16" width="5" height="12" fill="#0b2b26" />
+    <rect x="17" y="24" width="6" height="4" fill="#0b2b26" />
+    {/* Smaller side cactus */}
+    <rect x="27" y="20" width="5" height="28" fill="#445D48" />
+    <rect x="23" y="28" width="4" height="8" fill="#445D48" />
+    <rect x="32" y="26" width="4" height="9" fill="#445D48" />
+  </svg>
+);
+
+const PixelError404 = () => (
+  <svg viewBox="0 0 42 32" width="76" height="60" aria-hidden="true">
+    {/* Window frame */}
+    <rect x="1" y="1" width="40" height="30" fill="#ffffff" stroke="#0b2b26" strokeWidth="2" />
+    {/* Title bar */}
+    <rect x="1" y="1" width="40" height="7" fill="#0b2b26" />
+    <rect x="4" y="3" width="3" height="3" fill="#eff5f5" />
+    <rect x="9" y="3" width="3" height="3" fill="#eff5f5" />
+    <rect x="35" y="3" width="3" height="3" fill="#d9534f" />
+    {/* Pixel "404" */}
+    {/* First 4 */}
+    <rect x="5" y="12" width="2" height="7" fill="#0b2b26" />
+    <rect x="5" y="17" width="8" height="2" fill="#0b2b26" />
+    <rect x="11" y="12" width="2" height="14" fill="#0b2b26" />
+    {/* 0 */}
+    <rect x="17" y="12" width="8" height="2" fill="#0b2b26" />
+    <rect x="17" y="24" width="8" height="2" fill="#0b2b26" />
+    <rect x="17" y="12" width="2" height="14" fill="#0b2b26" />
+    <rect x="23" y="12" width="2" height="14" fill="#0b2b26" />
+    {/* Second 4 */}
+    <rect x="29" y="12" width="2" height="7" fill="#0b2b26" />
+    <rect x="29" y="17" width="8" height="2" fill="#0b2b26" />
+    <rect x="35" y="12" width="2" height="14" fill="#0b2b26" />
+  </svg>
+);
+
+const PixelServerFire = () => (
+  <svg viewBox="0 0 32 44" width="60" height="82" aria-hidden="true">
+    {/* Pixel flames on top */}
+    <rect x="13" y="1" width="4" height="5" fill="#f08c00" />
+    <rect x="9" y="4" width="4" height="6" fill="#e8590c" />
+    <rect x="17" y="5" width="5" height="6" fill="#e8590c" />
+    <rect x="11" y="7" width="8" height="6" fill="#f59f00" />
+    <rect x="13" y="9" width="4" height="4" fill="#ffe066" />
+    {/* Server rack chassis */}
+    <rect x="4" y="13" width="24" height="30" fill="#0b2b26" />
+    <rect x="6" y="16" width="20" height="6" fill="#445D48" />
+    <rect x="6" y="25" width="20" height="6" fill="#445D48" />
+    <rect x="6" y="34" width="20" height="6" fill="#445D48" />
+    {/* Status LEDs */}
+    <rect x="8" y="18" width="2" height="2" fill="#ff6b6b" />
+    <rect x="12" y="18" width="2" height="2" fill="#ffe066" />
+    <rect x="8" y="27" width="2" height="2" fill="#ff6b6b" />
+    <rect x="8" y="36" width="2" height="2" fill="#51cf66" />
+    {/* Vents */}
+    <rect x="18" y="18" width="6" height="2" fill="#0b2b26" />
+    <rect x="18" y="27" width="6" height="2" fill="#0b2b26" />
+    <rect x="18" y="36" width="6" height="2" fill="#0b2b26" />
+  </svg>
+);
+
+const PixelHeavyBag = () => (
+  <svg viewBox="0 0 26 46" width="48" height="86" aria-hidden="true">
+    {/* Hanging chain & ring */}
+    <rect x="11" y="1" width="4" height="3" fill="#445D48" />
+    <rect x="9" y="4" width="2" height="6" fill="#445D48" />
+    <rect x="15" y="4" width="2" height="6" fill="#445D48" />
+    {/* Bag body */}
+    <rect x="5" y="10" width="16" height="34" fill="#0b2b26" />
+    <rect x="7" y="10" width="3" height="34" fill="#18473f" />
+    {/* Target band */}
+    <rect x="5" y="20" width="16" height="6" fill="#c92a2a" />
+    <rect x="7" y="22" width="12" height="2" fill="#eff5f5" />
+    {/* Bottom cap */}
+    <rect x="7" y="44" width="12" height="2" fill="#0b2b26" />
+  </svg>
+);
+
+const renderObstacle = (kind: ObstacleKind) => {
+  switch (kind) {
+    case "big-cactus":
+      return <PixelBigCactus />;
+    case "error-404":
+      return <PixelError404 />;
+    case "server-fire":
+      return <PixelServerFire />;
+    case "heavy-bag":
+      return <PixelHeavyBag />;
+  }
+};
+
+export default function AdrianRunner({ avatar }: AdrianRunnerProps) {
+  const [mode, setMode] = useState<"idle" | "playing">("idle");
+  const [playerY, setPlayerY] = useState(0);
+  const [isKicking, setIsKicking] = useState(false);
+  const [obstacles, setObstacles] = useState<Obstacle[]>([]);
+  const [score, setScore] = useState(0);
+  const [kicks, setKicks] = useState(0);
+
+  const stageRef = useRef<HTMLDivElement | null>(null);
+  const playerRef = useRef<HTMLButtonElement | null>(null);
+  const kickTimerRef = useRef<number | null>(null);
+
+  const stateRef = useRef({
+    y: 0,
+    vy: 0,
+    speed: BASE_SPEED,
+    score: 0,
+    kicks: 0,
+    nextId: 1,
+    spawnTimer: 0.9,
+    obstacles: [] as Obstacle[],
+    lastTime: 0,
+  });
+
+  const triggerKickAnim = useCallback(() => {
+    setIsKicking(true);
+    if (kickTimerRef.current) window.clearTimeout(kickTimerRef.current);
+    kickTimerRef.current = window.setTimeout(() => setIsKicking(false), 180);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (kickTimerRef.current) window.clearTimeout(kickTimerRef.current);
+    };
+  }, []);
+
+  const startGame = useCallback(() => {
+    stateRef.current = {
+      y: 0,
+      vy: JUMP_VELOCITY * 0.75,
+      speed: BASE_SPEED,
+      score: 0,
+      kicks: 0,
+      nextId: 1,
+      spawnTimer: 0.85,
+      obstacles: [],
+      lastTime: performance.now(),
+    };
+    setPlayerY(0);
+    setObstacles([]);
+    setScore(0);
+    setKicks(0);
+    setMode("playing");
+  }, []);
+
+  const jump = useCallback(() => {
+    if (mode === "idle") {
+      startGame();
+      return;
+    }
+    if (stateRef.current.y <= 1) {
+      stateRef.current.vy = JUMP_VELOCITY;
+    }
+  }, [mode, startGame]);
+
+  useEffect(() => {
+    if (mode === "idle") return;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.code === "Space" || e.code === "ArrowUp") {
+        e.preventDefault();
+        jump();
+      } else if (e.code === "Escape") {
+        setMode("idle");
+        setPlayerY(0);
+        setObstacles([]);
+        setIsKicking(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [mode, jump]);
+
+  useEffect(() => {
+    if (mode !== "playing") return;
+
+    let rafId = 0;
+
+    const tick = (now: number) => {
+      const s = stateRef.current;
+      const dt = Math.min((now - s.lastTime) / 1000, 0.05);
+      s.lastTime = now;
+
+      // Player physics
+      s.vy += GRAVITY * dt;
+      s.y += s.vy * dt;
+      if (s.y < 0) {
+        s.y = 0;
+        s.vy = 0;
+      }
+
+      // Speed & score progression
+      s.speed = Math.min(MAX_SPEED, s.speed + 12 * dt);
+      s.score += dt * 15;
+
+      const stageWidth = stageRef.current?.clientWidth || window.innerWidth;
+
+      // Spawn obstacles from right edge
+      s.spawnTimer -= dt;
+      if (s.spawnTimer <= 0) {
+        const spec =
+          OBSTACLE_SPECS[Math.floor(Math.random() * OBSTACLE_SPECS.length)];
+        s.obstacles.push({
+          id: s.nextId++,
+          x: stageWidth + 40,
+          y: 0,
+          vx: -s.speed,
+          vy: 0,
+          rot: 0,
+          vrot: 0,
+          kicked: false,
+          width: spec.width,
+          height: spec.height,
+          kind: spec.kind,
+        });
+        const minGap = Math.max(0.85, 1.55 - (s.speed - BASE_SPEED) / 700);
+        s.spawnTimer = minGap + Math.random() * 0.8;
+      }
+
+      // Measure actual rendered player position inside the stage
+      let pLeft = 0;
+      let pRight = 0;
+      if (stageRef.current && playerRef.current) {
+        const stageRect = stageRef.current.getBoundingClientRect();
+        const playerRect = playerRef.current.getBoundingClientRect();
+        const insetX = playerRect.width * 0.25;
+        pLeft = playerRect.left - stageRect.left + insetX;
+        pRight = playerRect.right - stageRect.left - insetX;
+      }
+
+      let kickedThisFrame = false;
+
+      // Move obstacles & kick on contact instead of Game Over
+      s.obstacles = s.obstacles
+        .map((obs) => {
+          if (obs.kicked) {
+            const nextVy = obs.vy + GRAVITY * 0.65 * dt;
+            return {
+              ...obs,
+              x: obs.x + obs.vx * dt,
+              y: obs.y + nextVy * dt,
+              vy: nextVy,
+              rot: obs.rot + obs.vrot * dt,
+            };
+          }
+
+          const nextX = obs.x - s.speed * dt;
+          const oLeft = nextX + 4;
+          const oRight = nextX + obs.width - 4;
+          const oTop = obs.height - 4;
+
+          if (pRight > 0 && pRight > oLeft && pLeft < oRight && s.y < oTop) {
+            kickedThisFrame = true;
+            s.kicks += 1;
+            s.score += 10;
+            return {
+              ...obs,
+              x: nextX + 12,
+              y: 12,
+              vx: 950 + Math.random() * 250,
+              vy: 560 + Math.random() * 180,
+              vrot: 720 + Math.random() * 360,
+              kicked: true,
+            };
+          }
+
+          return { ...obs, x: nextX };
+        })
+        .filter(
+          (obs) =>
+            obs.x + obs.width > -60 &&
+            obs.x < stageWidth + 160 &&
+            obs.y > -200
+        );
+
+      if (kickedThisFrame) {
+        triggerKickAnim();
+      }
+
+      setPlayerY(s.y);
+      setObstacles([...s.obstacles]);
+      setScore(Math.floor(s.score));
+      setKicks(s.kicks);
+
+      rafId = requestAnimationFrame(tick);
+    };
+
+    stateRef.current.lastTime = performance.now();
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [mode, triggerKickAnim]);
+
+  const isActive = mode === "playing";
+
+  return (
+    <div
+      ref={stageRef}
+      className={`adrian-runner-seamless ${isActive ? "is-active" : ""}`}
+      onClick={isActive ? jump : undefined}
+    >
+      {isActive && (
+        <div className="adrian-runner-hud">
+          <button
+            type="button"
+            className="adrian-runner-exit"
+            onClick={(e) => {
+              e.stopPropagation();
+              setMode("idle");
+              setPlayerY(0);
+              setObstacles([]);
+              setIsKicking(false);
+            }}
+          >
+            × exit
+          </button>
+          <span className="adrian-runner-score">
+            KICKS {String(kicks).padStart(2, "0")} &nbsp;|&nbsp;{" "}
+            {String(score).padStart(5, "0")}
+          </span>
+        </div>
+      )}
+
+      <div className="adrian-runner-track">
+        <button
+          ref={playerRef}
+          type="button"
+          className={`adrian-avatar-trigger ${isKicking ? "is-kicking" : ""}`}
+          style={{
+            transform: `translateY(${-playerY}px) ${
+              isKicking ? "rotate(-14deg) translateX(8px)" : ""
+            }`,
+          }}
+          onClick={(e) => {
+            e.stopPropagation();
+            jump();
+          }}
+          title="Click to jump!"
+          aria-label="AdrianMan avatar — click or press Space to jump"
+        >
+          {avatar}
+        </button>
+
+        {obstacles.map((obs) => (
+          <div
+            key={obs.id}
+            className="adrian-runner-obstacle"
+            style={{
+              left: obs.x,
+              bottom: 2 + obs.y,
+              width: obs.width,
+              height: obs.height,
+              transform: obs.kicked ? `rotate(${obs.rot}deg)` : undefined,
+            }}
+          >
+            {renderObstacle(obs.kind)}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}

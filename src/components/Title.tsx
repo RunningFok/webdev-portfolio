@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import AdrianRunner from "./AdrianRunner";
 import "./title.scss";
 
 const titleNameVariants = {
@@ -11,7 +12,7 @@ const titleNameVariants = {
       stiffness: 120,
       mass: 0.4,
       damping: 6,
-      delay: 1,
+      delay: 0.15,
       duration: 0.3,
     },
   },
@@ -27,7 +28,7 @@ const titleRoleVariants = {
       stiffness: 80,
       mass: 0.4,
       damping: 8,
-      delay: 1.8,
+      delay: 0.35,
       duration: 0.3,
     },
   },
@@ -42,8 +43,8 @@ const titlePicVariants = {
       // stiffness: 80,
       // mass: 0.4,
       // damping: 8,
-      duration: 0.5,
-      delay: 2.5,
+      duration: 0.4,
+      delay: 0.5,
     },
   },
 };
@@ -437,8 +438,7 @@ export default function Title() {
           initial={"hidden"}
           animate={"visible"}
         >
-          {/* <MockProfile2 /> */}
-          <AdrianMan />
+          <AdrianRunner avatar={<AdrianMan />} />
         </motion.div>
       </div>
 
@@ -455,7 +455,7 @@ export default function Title() {
         initial={"hidden"}
         animate={"visible"}
       >
-        Software Developer
+        Software Engineer
       </motion.h2>
     </div>
   );

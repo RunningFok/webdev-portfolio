@@ -45,8 +45,94 @@ body {
 #adrianman-pic {
   // width: 20em;
   // padding: 0.5em;
-  transition: transform 1s;
-  padding-top: 30vh;
+  display: block;
+  transition: transform 0.2s ease;
+}
+
+.adrian-runner-seamless {
+  position: relative;
+  width: 100%;
+  padding-top: 14vh;
+  overflow-x: clip;
+  overflow-y: visible;
+  user-select: none;
+  outline: none;
+  font-family: "Roboto Mono", monospace;
+  color: #0b2b26;
+
+  &.is-active {
+    cursor: pointer;
+  }
+}
+
+.adrian-runner-track {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.adrian-avatar-trigger {
+  position: relative;
+  z-index: 2;
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 0;
+  cursor: pointer;
+  will-change: transform;
+
+  &:focus,
+  &:focus-visible {
+    outline: none;
+    box-shadow: none;
+  }
+
+  &:hover #adrianman-pic {
+    transform: translateY(-6px);
+  }
+}
+
+.adrian-runner-seamless.is-active .adrian-avatar-trigger:hover #adrianman-pic {
+  transform: none;
+}
+
+.adrian-runner-hud {
+  position: absolute;
+  top: 6vh;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(90vw, 680px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  z-index: 4;
+}
+
+.adrian-runner-exit {
+  background: transparent;
+  border: 1px solid #0b2b26;
+  color: #0b2b26;
+  font-family: "Roboto Mono", monospace;
+  font-size: 0.72rem;
+  padding: 0.12rem 0.5rem;
+  outline: none;
+  cursor: pointer;
+
+  &:hover {
+    background: #0b2b26;
+    color: #eff5f5;
+  }
+}
+
+.adrian-runner-obstacle {
+  position: absolute;
+  bottom: 2px;
+  z-index: 2;
+  will-change: left;
 }
 
 #name {
