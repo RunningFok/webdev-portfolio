@@ -22,19 +22,33 @@ interface AdrianRunnerProps {
 }
 
 const GRAVITY = -2800; // px/s^2
-const JUMP_VELOCITY = 1120; // px/s
+const JUMP_VELOCITY = 1260; // px/s
 const BASE_SPEED = 380; // px/s
 const MAX_SPEED = 780;
 
+const RUN_SVGS = [
+  "/AdrianManRun1.svg",
+  "/AdrianManRun2.svg",
+  "/AdrianManRun3.svg",
+  "/AdrianManRun2.svg",
+];
+
+const RUN_PUNCH_SVGS = [
+  "/AdrianManRunPunch1.svg",
+  "/AdrianManRunPunch2.svg",
+  "/AdrianManRunPunch3.svg",
+  "/AdrianManRunPunch2.svg",
+];
+
 const OBSTACLE_SPECS: Array<{ kind: ObstacleKind; width: number; height: number }> = [
-  { kind: "big-cactus", width: 64, height: 88 },
-  { kind: "error-404", width: 76, height: 60 },
-  { kind: "server-fire", width: 60, height: 82 },
-  { kind: "heavy-bag", width: 48, height: 86 },
+  { kind: "big-cactus", width: 88, height: 120 },
+  { kind: "error-404", width: 104, height: 82 },
+  { kind: "server-fire", width: 82, height: 112 },
+  { kind: "heavy-bag", width: 66, height: 118 },
 ];
 
 const PixelBigCactus = () => (
-  <svg viewBox="0 0 36 48" width="64" height="88" aria-hidden="true">
+  <svg viewBox="0 0 36 48" width="88" height="120" aria-hidden="true">
     {/* Tall main cactus */}
     <rect x="11" y="2" width="7" height="46" fill="#0b2b26" />
     <rect x="3" y="12" width="5" height="14" fill="#0b2b26" />
@@ -49,7 +63,7 @@ const PixelBigCactus = () => (
 );
 
 const PixelError404 = () => (
-  <svg viewBox="0 0 42 32" width="76" height="60" aria-hidden="true">
+  <svg viewBox="0 0 42 32" width="104" height="82" aria-hidden="true">
     {/* Window frame */}
     <rect x="1" y="1" width="40" height="30" fill="#ffffff" stroke="#1971c2" strokeWidth="2" />
     {/* Title bar */}
@@ -75,7 +89,7 @@ const PixelError404 = () => (
 );
 
 const PixelServerFire = () => (
-  <svg viewBox="0 0 32 44" width="60" height="82" aria-hidden="true">
+  <svg viewBox="0 0 32 44" width="82" height="112" aria-hidden="true">
     {/* Pixel flames on top */}
     <rect x="13" y="1" width="4" height="5" fill="#f08c00" />
     <rect x="9" y="4" width="4" height="6" fill="#e8590c" />
@@ -100,7 +114,7 @@ const PixelServerFire = () => (
 );
 
 const PixelHeavyBag = () => (
-  <svg viewBox="0 0 26 46" width="48" height="86" aria-hidden="true">
+  <svg viewBox="0 0 26 46" width="66" height="118" aria-hidden="true">
     {/* Hanging chain & ring */}
     <rect x="11" y="1" width="4" height="3" fill="#6c757d" />
     <rect x="9" y="4" width="2" height="6" fill="#6c757d" />
@@ -135,6 +149,7 @@ export default function AdrianRunner({ avatar }: AdrianRunnerProps) {
   const [isKicking, setIsKicking] = useState(false);
   const [obstacles, setObstacles] = useState<Obstacle[]>([]);
   const [introDone, setIntroDone] = useState(false);
+  const [runStep, setRunStep] = useState(0);
 
   const stageRef = useRef<HTMLDivElement | null>(null);
   const playerRef = useRef<HTMLButtonElement | null>(null);
@@ -155,14 +170,35 @@ export default function AdrianRunner({ avatar }: AdrianRunnerProps) {
   const triggerKickAnim = useCallback(() => {
     setIsKicking(true);
     if (kickTimerRef.current) window.clearTimeout(kickTimerRef.current);
-    kickTimerRef.current = window.setTimeout(() => setIsKicking(false), 180);
+    kickTimerRef.current = window.setTimeout(() => setIsKicking(false), 140);
   }, []);
 
   useEffect(() => {
+    for (const src of [
+      "/AdrianManRun1.svg",
+      "/AdrianManRun2.svg",
+      "/AdrianManRun3.svg",
+      "/AdrianManRunPunch1.svg",
+      "/AdrianManRunPunch2.svg",
+      "/AdrianManRunPunch3.svg",
+      "/AdrianManJump.svg",
+    ]) {
+      const preload = new Image();
+      preload.src = src;
+    }
     return () => {
       if (kickTimerRef.current) window.clearTimeout(kickTimerRef.current);
     };
   }, []);
+
+  useEffect(() => {
+    if (mode !== "playing") return;
+    setRunStep(0);
+    const id = window.setInterval(() => {
+      setRunStep((prev) => (prev + 1) % RUN_SVGS.length);
+    }, 105);
+    return () => window.clearInterval(id);
+  }, [mode]);
 
   const startGame = useCallback(() => {
     stateRef.current = {
@@ -234,11 +270,13 @@ export default function AdrianRunner({ avatar }: AdrianRunnerProps) {
 
       const stageWidth = stageRef.current?.clientWidth || window.innerWidth;
 
-      // Spawn obstacles from right edge
+      // Spawn obstacles from right edge (first obstacle is always a cactus)
       s.spawnTimer -= dt;
       if (s.spawnTimer <= 0) {
         const spec =
-          OBSTACLE_SPECS[Math.floor(Math.random() * OBSTACLE_SPECS.length)];
+          s.nextId === 1
+            ? OBSTACLE_SPECS[0]
+            : OBSTACLE_SPECS[Math.floor(Math.random() * OBSTACLE_SPECS.length)];
         s.obstacles.push({
           id: s.nextId++,
           x: stageWidth + 40,
@@ -252,7 +290,7 @@ export default function AdrianRunner({ avatar }: AdrianRunnerProps) {
           height: spec.height,
           kind: spec.kind,
         });
-        const minGap = Math.max(0.85, 1.55 - (s.speed - BASE_SPEED) / 700);
+        const minGap = Math.max(0.95, 1.65 - (s.speed - BASE_SPEED) / 700);
         s.spawnTimer = minGap + Math.random() * 0.8;
       }
 
@@ -267,9 +305,10 @@ export default function AdrianRunner({ avatar }: AdrianRunnerProps) {
         pRight = playerRect.right - stageRect.left - insetX;
       }
 
-      let kickedThisFrame = false;
+      let punchedThisFrame = false;
+      const pCenter = (pLeft + pRight) / 2;
 
-      // Move obstacles & kick on contact instead of Game Over
+      // Move obstacles & punch forward on front contact (ignore obstacles already under AdrianMan)
       s.obstacles = s.obstacles
         .map((obs) => {
           if (obs.kicked) {
@@ -286,18 +325,28 @@ export default function AdrianRunner({ avatar }: AdrianRunnerProps) {
           const nextX = obs.x - s.speed * dt;
           const oLeft = nextX + 4;
           const oRight = nextX + obs.width - 4;
+          const oCenter = (oLeft + oRight) / 2;
           const oTop = obs.height - 4;
 
-          if (pRight > 0 && pRight > oLeft && pLeft < oRight && s.y < oTop) {
-            kickedThisFrame = true;
+          const isTouching =
+            pRight > 0 &&
+            pRight + 8 > oLeft &&
+            pLeft < oRight &&
+            s.y < oTop;
+
+          if (isTouching) {
+            const isFrontPunch = oCenter >= pCenter && s.y < oTop * 0.55;
+            if (isFrontPunch) {
+              punchedThisFrame = true;
+            }
             s.kicks += 1;
             s.score += 10;
             return {
               ...obs,
-              x: nextX + 12,
-              y: 12,
-              vx: 950 + Math.random() * 250,
-              vy: 560 + Math.random() * 180,
+              x: nextX + 14,
+              y: Math.max(14, s.y * 0.4),
+              vx: 980 + Math.random() * 250,
+              vy: 540 + Math.random() * 180,
               vrot: 720 + Math.random() * 360,
               kicked: true,
             };
@@ -312,7 +361,7 @@ export default function AdrianRunner({ avatar }: AdrianRunnerProps) {
             obs.y > -200
         );
 
-      if (kickedThisFrame) {
+      if (punchedThisFrame) {
         triggerKickAnim();
       }
 
@@ -328,6 +377,7 @@ export default function AdrianRunner({ avatar }: AdrianRunnerProps) {
   }, [mode, triggerKickAnim]);
 
   const isActive = mode === "playing";
+  const isJumping = isActive && playerY > 1;
 
   return (
     <div
@@ -376,7 +426,7 @@ export default function AdrianRunner({ avatar }: AdrianRunnerProps) {
           className={`adrian-avatar-trigger ${isKicking ? "is-kicking" : ""}`}
           style={{
             transform: `translateY(${-playerY}px) ${
-              isKicking ? "rotate(-14deg) translateX(8px)" : ""
+              isKicking ? "translateX(8px)" : ""
             }`,
           }}
           onClick={(e) => {
@@ -402,7 +452,31 @@ export default function AdrianRunner({ avatar }: AdrianRunnerProps) {
             }}
             onAnimationComplete={() => setIntroDone(true)}
           >
-            {avatar}
+            {isActive ? (
+              <img
+                src={
+                  isJumping
+                    ? "/AdrianManJump.svg"
+                    : isKicking
+                      ? RUN_PUNCH_SVGS[runStep]
+                      : RUN_SVGS[runStep]
+                }
+                alt={
+                  isJumping
+                    ? "AdrianMan jumping"
+                    : isKicking
+                      ? "AdrianMan running and punching"
+                      : "AdrianMan running"
+                }
+                width={200}
+                height={200}
+                id="adrianman-pic"
+                style={{ objectFit: "contain" }}
+                draggable={false}
+              />
+            ) : (
+              avatar
+            )}
           </motion.div>
         </button>
 
