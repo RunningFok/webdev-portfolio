@@ -1,17 +1,31 @@
   <svg
       xmlns="http://www.w3.org/2000/svg"
-      width="1000"
-      height="1000"
+      width="800"
+      height="640"
       version="1.1"
-      viewBox="150 150 500 500"
+      viewBox="0 0 800 640"
       id="adrianman-pic"
     >
       <g
-        fillOpacity="1"
-        fillRule="nonzero"
+        fill-opacity="1"
+        fill-rule="nonzero"
         stroke="none"
         transform="matrix(1.33333 0 0 -1.33333 0 800)"
       >
+        <path fill="#ffffff" d="M294.5 374h16v16h-16z"></path>
+        <path fill="#ffffff" d="M310.5 374h16v16h-16z"></path>
+        <path fill="#ffffff" d="M326.5 374h16v16h-16z"></path>
+        <path fill="#ffffff" d="M278.5 360h16v14h-16z"></path>
+        <path fill="#ffffff" d="M294.5 360h16v14h-16z"></path>
+        <path fill="#ffffff" d="M278.5 344h16v16h-16z"></path>
+        <path fill="#ffffff" d="M294.5 344h16v16h-16z"></path>
+        <path fill="#ffffff" d="M294.5 330h16v14h-16z"></path>
+        <path fill="#ffffff" d="M310.5 330h16v14h-16z"></path>
+        <path fill="#ffffff" d="M326.5 330h16v14h-16z"></path>
+        <path fill="#ffffff" d="M374.5 374h16v16h-16z"></path>
+        <path fill="#ffffff" d="M374.5 360h16v14h-16z"></path>
+        <path fill="#ffffff" d="M374.5 344h16v16h-16z"></path>
+        <path fill="#ffffff" d="M358.5 330h16v14h-16z"></path>
         <path fill="#445D48" d="M246.5 134h16v16h-16z"></path>
         <path fill="#445D48" d="M230.5 134h16v16h-16z"></path>
         <path fill="#445D48" d="M214.5 134h16v16h-16z"></path>
