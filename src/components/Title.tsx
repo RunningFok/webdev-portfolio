@@ -33,21 +33,6 @@ const titleRoleVariants = {
     },
   },
 };
-const titlePicVariants = {
-  hidden: { opacity: 0, y: "20%" },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      type: "all",
-      // stiffness: 80,
-      // mass: 0.4,
-      // damping: 8,
-      duration: 0.4,
-      delay: 0.5,
-    },
-  },
-};
 
 // const MockProfile2 = () => {
 //   return (
@@ -432,14 +417,9 @@ export default function Title() {
   return (
     <div className="container" id="home">
       <div>
-        <motion.div
-          id="profile-pic-container"
-          variants={titlePicVariants}
-          initial={"hidden"}
-          animate={"visible"}
-        >
+        <div id="profile-pic-container">
           <AdrianRunner avatar={<AdrianMan />} />
-        </motion.div>
+        </div>
       </div>
 
       <motion.div

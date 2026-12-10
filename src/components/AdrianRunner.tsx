@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { motion } from "framer-motion";
 
 type ObstacleKind = "big-cactus" | "error-404" | "server-fire" | "heavy-bag";
 
@@ -133,8 +134,7 @@ export default function AdrianRunner({ avatar }: AdrianRunnerProps) {
   const [playerY, setPlayerY] = useState(0);
   const [isKicking, setIsKicking] = useState(false);
   const [obstacles, setObstacles] = useState<Obstacle[]>([]);
-  const [score, setScore] = useState(0);
-  const [kicks, setKicks] = useState(0);
+  const [introDone, setIntroDone] = useState(false);
 
   const stageRef = useRef<HTMLDivElement | null>(null);
   const playerRef = useRef<HTMLButtonElement | null>(null);
@@ -178,8 +178,6 @@ export default function AdrianRunner({ avatar }: AdrianRunnerProps) {
     };
     setPlayerY(0);
     setObstacles([]);
-    setScore(0);
-    setKicks(0);
     setMode("playing");
   }, []);
 
@@ -320,8 +318,6 @@ export default function AdrianRunner({ avatar }: AdrianRunnerProps) {
 
       setPlayerY(s.y);
       setObstacles([...s.obstacles]);
-      setScore(Math.floor(s.score));
-      setKicks(s.kicks);
 
       rafId = requestAnimationFrame(tick);
     };
@@ -339,29 +335,41 @@ export default function AdrianRunner({ avatar }: AdrianRunnerProps) {
       className={`adrian-runner-seamless ${isActive ? "is-active" : ""}`}
       onClick={isActive ? jump : undefined}
     >
-      {isActive && (
-        <div className="adrian-runner-hud">
-          <button
-            type="button"
-            className="adrian-runner-exit"
-            onClick={(e) => {
-              e.stopPropagation();
-              setMode("idle");
-              setPlayerY(0);
-              setObstacles([]);
-              setIsKicking(false);
-            }}
-          >
-            × exit
-          </button>
-          <span className="adrian-runner-score">
-            KICKS {String(kicks).padStart(2, "0")} &nbsp;|&nbsp;{" "}
-            {String(score).padStart(5, "0")}
-          </span>
-        </div>
-      )}
-
       <div className="adrian-runner-track">
+        {!introDone && (
+          <>
+            <motion.div
+              className="megaman-beam"
+              aria-hidden="true"
+              initial={{ y: "-100vh", scaleX: 1, scaleY: 1.6, opacity: 0 }}
+              animate={{
+                y: ["-100vh", "-100vh", "0vh", "0vh"],
+                scaleX: [1, 1, 1, 2],
+                scaleY: [1.6, 1.6, 1.05, 0.12],
+                opacity: [0, 0.85, 0.85, 0],
+              }}
+              transition={{
+                delay: 1.25,
+                duration: 0.36,
+                times: [0, 0.05, 0.68, 1],
+                ease: "easeIn",
+              }}
+            />
+            <motion.div
+              className="megaman-flash"
+              aria-hidden="true"
+              initial={{ scaleX: 0.2, opacity: 0 }}
+              animate={{ scaleX: [0.2, 1.2, 0.7], opacity: [0, 0.65, 0] }}
+              transition={{
+                delay: 1.48,
+                duration: 0.22,
+                times: [0, 0.45, 1],
+                ease: "easeOut",
+              }}
+            />
+          </>
+        )}
+
         <button
           ref={playerRef}
           type="button"
@@ -378,7 +386,24 @@ export default function AdrianRunner({ avatar }: AdrianRunnerProps) {
           title="Click to jump!"
           aria-label="AdrianMan avatar — click or press Space to jump"
         >
-          {avatar}
+          <motion.div
+            className="megaman-avatar-wrap"
+            initial={{ opacity: 0, scaleX: 0.18, scaleY: 1.45 }}
+            animate={{
+              opacity: [0, 1, 1],
+              scaleX: [0.18, 1.16, 1],
+              scaleY: [1.45, 0.85, 1],
+            }}
+            transition={{
+              delay: 1.46,
+              duration: 0.28,
+              times: [0, 0.55, 1],
+              ease: "easeOut",
+            }}
+            onAnimationComplete={() => setIntroDone(true)}
+          >
+            {avatar}
+          </motion.div>
         </button>
 
         {obstacles.map((obs) => (

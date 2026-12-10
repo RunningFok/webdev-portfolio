@@ -52,7 +52,7 @@ body {
 .adrian-runner-seamless {
   position: relative;
   width: 100%;
-  padding-top: 14vh;
+  padding-top: 28vh;
   overflow-x: clip;
   overflow-y: visible;
   user-select: none;
@@ -98,34 +98,49 @@ body {
   transform: none;
 }
 
-.adrian-runner-hud {
-  position: absolute;
-  top: 6vh;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(90vw, 680px);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 0.85rem;
-  font-weight: 700;
-  z-index: 4;
+.megaman-avatar-wrap {
+  transform-origin: 50% 100%;
 }
 
-.adrian-runner-exit {
-  background: transparent;
-  border: 1px solid #0b2b26;
-  color: #0b2b26;
-  font-family: "Roboto Mono", monospace;
-  font-size: 0.72rem;
-  padding: 0.12rem 0.5rem;
-  outline: none;
-  cursor: pointer;
+.megaman-beam {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  margin-left: -6px;
+  width: 12px;
+  height: 96px;
+  transform-origin: 50% 100%;
+  background: linear-gradient(
+    90deg,
+    #0b2b26 0%,
+    #2b585c 28%,
+    #a9d6d3 50%,
+    #2b585c 72%,
+    #0b2b26 100%
+  );
+  box-shadow: 0 0 8px rgba(11, 43, 38, 0.35);
+  pointer-events: none;
+  z-index: 3;
+}
 
-  &:hover {
-    background: #0b2b26;
-    color: #eff5f5;
-  }
+.megaman-flash {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  margin-left: -38px;
+  width: 76px;
+  height: 8px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    #2b585c 22%,
+    #a9d6d3 50%,
+    #2b585c 78%,
+    transparent 100%
+  );
+  box-shadow: 0 0 10px rgba(11, 43, 38, 0.35);
+  pointer-events: none;
+  z-index: 3;
 }
 
 .adrian-runner-obstacle {
@@ -172,6 +187,10 @@ body {
 }
 
 @media only screen and (min-width: 768px) {
+  .adrian-runner-seamless {
+    padding-top: 24vh;
+  }
+
   #profile-pic {
     width: 10em;
   }
@@ -204,6 +223,10 @@ body {
 }
 
 @media only screen and (min-width: 1530px) {
+  .adrian-runner-seamless {
+    padding-top: 14vh;
+  }
+
   #profile-pic {
     width: 15em;
   }
