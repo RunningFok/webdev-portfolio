@@ -22,6 +22,10 @@ body {
 }
 #home {
   min-height: 100vh;
+  min-height: 100svh;
+  padding-bottom: 4vh;
+  width: 100vw;
+  overflow-x: clip;
 }
 
 #profile-pic-speech-container {
@@ -51,11 +55,15 @@ body {
 
 .adrian-runner-seamless {
   position: relative;
-  width: 100%;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
   padding-top: 28vh;
   overflow-x: clip;
   overflow-y: visible;
   user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
   outline: none;
   font-family: "Roboto Mono", monospace;
   color: #0b2b26;
@@ -81,12 +89,18 @@ body {
   outline: none;
   padding: 0;
   cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
   will-change: transform;
 
   &:focus,
-  &:focus-visible {
+  &:focus-visible,
+  &:active {
     outline: none;
     box-shadow: none;
+    background: transparent;
   }
 
   &:hover #adrianman-pic {
@@ -99,7 +113,25 @@ body {
 }
 
 .megaman-avatar-wrap {
+  position: relative;
   transform-origin: 50% 100%;
+}
+
+.adrian-sprite-idle {
+  display: block;
+}
+
+.adrian-sprite-layer {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 200px;
+  object-fit: contain;
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
 .megaman-beam {
@@ -145,9 +177,11 @@ body {
 
 .adrian-runner-obstacle {
   position: absolute;
+  left: 0;
   bottom: 2px;
   z-index: 2;
-  will-change: left;
+  pointer-events: none;
+  will-change: transform;
 }
 
 #name {
@@ -187,6 +221,11 @@ body {
 }
 
 @media only screen and (min-width: 768px) {
+  #home {
+    min-height: auto;
+    padding-bottom: 10vh;
+  }
+
   .adrian-runner-seamless {
     padding-top: 24vh;
   }

@@ -149,7 +149,7 @@ export default function About() {
 
   ];
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true });
+  const isInView = useInView(ref, { once: true, margin: "0px 0px -12% 0px" });
   const animationControl = useAnimation();
   const contentControl = useAnimation();
   const techControl = useAnimation();

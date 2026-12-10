@@ -11,8 +11,9 @@ body {
 #about {
   min-height: auto;
   height: auto;
-  padding-top: 10vh;
+  padding-top: 6vh;
   padding-bottom: 1.5rem;
+  scroll-margin-top: 4rem;
 }
 
 #hello {
@@ -195,7 +196,7 @@ body {
   #about {
     min-height: auto;
     height: auto;
-    padding-top: 10vh;
+    padding-top: 6vh;
     padding-bottom: 2rem;
   }
   #hello {
@@ -242,7 +243,7 @@ body {
   #about {
     min-height: 80vh;
     height: auto;
-    padding-top: 10vh;
+    padding-top: 6vh;
   }
 }
 
@@ -250,6 +251,6 @@ body {
   #about {
     min-height: 80vh;
     height: auto;
-    padding-top: 20vh;
+    padding-top: 6vh;
   }
 }
