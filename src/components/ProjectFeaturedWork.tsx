@@ -28,7 +28,6 @@ interface ClientProject {
   darkCircle?: boolean;
   status: string;
   platform: string;
-  role: string;
   description: string;
   contributions: string[];
 }
@@ -36,12 +35,11 @@ interface ClientProject {
 const CLIENT_PROJECTS: ClientProject[] = [
   {
     id: "opt-client",
-    title: "#1 Optimise Personal Training (OPT)",
+    title: "#1 Optimise Personal Training",
     logo: optLogo,
     darkCircle: true,
     status: "Pre-Launch / UAT",
     platform: "iOS · Android · Cloud API",
-    role: "End-to-End Mobile & Backend Engineer",
     description:
       "Built from start to finish: a cross-platform client mobile app paired with a cloud backend for a Hong Kong personal training studio.",
     contributions: [
@@ -56,13 +54,12 @@ const CLIENT_PROJECTS: ClientProject[] = [
     logo: vibewiseLogo,
     status: "Pre-Launch / UAT",
     platform: "iOS · Android · Web",
-    role: "Full-Stack & Mobile Engineer",
     description:
       "Joined an existing social platform to drive cross-platform mobile and web feature delivery through pre-launch UAT.",
     contributions: [
       "Shipped new mobile & web product features, UI reskins, and onboarding flows",
       "Improved media handling, background workflows, and cross-platform parity",
-      "Resolved responsive layout issues and supported pre-launch release readiness",
+      "Engineered unmatch, block, and rematch workflows with preserved chat history and visibility rules",
     ],
   },
   {
@@ -71,7 +68,6 @@ const CLIENT_PROJECTS: ClientProject[] = [
     logo: marzoniLogo,
     status: "Production",
     platform: "Web Platform & APIs",
-    role: "Full-Stack Engineer",
     description:
       "Contributed ongoing feature development, reporting, and production support for an established retail inventory platform.",
     contributions: [
@@ -107,10 +103,7 @@ function ClientProjectCard({ proj }: { proj: ClientProject }) {
         </div>
         <div className="case-study-panel-body">
           <div className="client-card-head">
-            <div>
-              <h3 className="client-card-title">{proj.title}</h3>
-              <p className="client-card-role">{proj.role}</p>
-            </div>
+            <h3 className="client-card-title">{proj.title}</h3>
             {proj.darkCircle ? (
               <div className="client-card-logo-circle">
                 <img

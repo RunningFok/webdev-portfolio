@@ -13,7 +13,8 @@
   height: 70vh;
 }
 #goodKick {
-  height: 90vh;
+  height: auto;
+  padding-bottom: 2rem;
 }
 
 #chewout {
@@ -103,9 +104,6 @@
   margin-top: 0em;
 }
 
-.project-links {
-}
-
 .project-right {
   display: none;
 }
@@ -151,7 +149,8 @@
   }
 
   #goodKick {
-    height: 145vh;
+    height: 85vh;
+    padding-bottom: 0;
   }
 
   #chewout {
@@ -261,7 +260,7 @@
   }
 
   #goodKick {
-    height: 100vh;
+    height: 75vh;
   }
 
   #chewout {
@@ -386,7 +385,7 @@
 .client-card-head {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
+  align-items: center;
   gap: 1.25rem;
   margin-bottom: 1rem;
 }
@@ -434,21 +433,11 @@
 }
 
 .client-card-title {
-  margin: 0 0 0.25rem 0;
+  margin: 0;
   font-family: "Roboto Mono", monospace;
   font-size: 0.95rem;
   font-weight: 700;
   color: #0b2b26;
-}
-
-.client-card-role {
-  margin: 0;
-  font-family: "Roboto Mono", monospace;
-  font-size: 0.66rem;
-  font-weight: 700;
-  color: #445d48;
-  text-transform: uppercase;
-  letter-spacing: 0.4px;
 }
 
 .case-study-meta {
@@ -499,10 +488,6 @@
     font-size: 1.05rem;
   }
 
-  .client-card-role {
-    font-size: 0.7rem;
-  }
-
   .case-study-list-title {
     font-size: 0.76rem;
   }
@@ -514,8 +499,7 @@
 }
 
 @media only screen and (min-width: 1530px) {
-  .case-study-panel-header,
-  .client-card-role {
+  .case-study-panel-header {
     font-size: 0.72rem;
   }
 
