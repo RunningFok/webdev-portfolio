@@ -8,8 +8,9 @@ body {
 }
 
 #contact {
-  min-height: 40vh;
-  padding-top: 10vh;
+  min-height: auto;
+  padding-top: 2rem;
+  padding-bottom: 3rem;
 }
 
 .contact-button-section {
@@ -23,15 +24,15 @@ body {
   // font-family: monospace;
   font-family: "Roboto Mono", monospace;
   color: #0b2b26;
-  font-size: 1.6em;
+  font-size: 1.2em;
   font-weight: 900;
 }
 
 .contacts-section {
   display: flex;
   flex-direction: row;
-  padding-top: 8vh;
-  width: 80vw;
+  padding-top: 1.75rem;
+  width: min(80vw, 420px);
   justify-content: space-evenly;
 }
 
@@ -98,32 +99,32 @@ body {
 }
 
 .contact-icon {
-  width: 3em;
-  height: 3em;
+  width: 2em;
+  height: 2em;
   color: Transparent;
 }
 
 @media only screen and (min-width: 1080px) {
   #contact {
-    padding-top: 15vh;
-    padding-bottom: 10vh;
+    padding-top: 2rem;
+    padding-bottom: 4rem;
   }
 
   .contact-button {
-    font-size: 2em;
+    font-size: 1.45em;
   }
   .contact-icon {
-    width: 4em;
-    height: 4em;
+    width: 2.5em;
+    height: 2.5em;
   }
 }
 
 @media only screen and (min-width: 1530px) {
   .contact-button {
-    font-size: 2.5em;
+    font-size: 1.75em;
   }
   .contact-icon {
-    width: 5em;
-    height: 5em;
+    width: 3em;
+    height: 3em;
   }
 }
