@@ -186,22 +186,8 @@ export default function About() {
         I bring discipline, calm execution under tight deadlines, and strong client-facing communication into every project.
         <br />
         <br />
-        Fluent in English, Cantonese, and Mandarin, I enjoy owning features end-to-end — from clean UI and mobile UX to APIs, cloud deployments, and production support.      </motion.p>
-      <motion.div
-        className="programs"
-        variants={techVariants}
-        initial={"hidden"}
-        animate={techControl}
-        transition={{
-          type: "all",
-          bounce: 0.4,
-          duration: 1,
-        }}
-      >
-        <h1 id="program-title">Techs Used </h1>
-        <div className="program-list">{programList}</div>
-        <div className="program-list">{programList}</div>
-      </motion.div>
+        Fluent in English, Cantonese, and Mandarin, I enjoy owning features end-to-end — from clean UI and mobile UX to APIs, cloud deployments, and production support.
+      </motion.p>
       <motion.div
         className="clients-section"
         variants={techVariants}
@@ -215,6 +201,21 @@ export default function About() {
       >
         <h1 id="client-title">Clients &amp; Brands</h1>
         <ClientLogos />
+      </motion.div>
+            <motion.div
+        className="programs"
+        variants={techVariants}
+        initial={"hidden"}
+        animate={techControl}
+        transition={{
+          type: "all",
+          bounce: 0.4,
+          duration: 1,
+        }}
+      >
+        <h1 id="program-title">Techs Used </h1>
+        <div className="program-list">{programList}</div>
+        <div className="program-list">{programList}</div>
       </motion.div>
     </div>
   );
