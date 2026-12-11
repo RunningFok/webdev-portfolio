@@ -3,14 +3,15 @@
 .nav-container {
   position: fixed;
   top: 0;
+  left: 0;
+  width: 100%;
   display: flex;
   justify-content: center;
-  margin: auto;
-  overflow: hidden;
-  width: 100vw;
   background-color: #eff5f5;
-  z-index: 2;
+  border-bottom: 1px solid rgba(31, 78, 70, 0.12);
+  z-index: 1000;
 }
+
 
 .nav-bar {
   justify-self: center;

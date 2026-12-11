@@ -9,13 +9,11 @@ body {
 
 .main {
   background-color: #eff5f5;
-  top: 0px;
-  bottom: 0px;
-  right: 0px;
-  left: 0px;
-  display: flex;
-  flex-direction: column;
+  background-image: radial-gradient(rgba(31, 78, 70, 0.16) 1px, transparent 1px);
+  background-size: 20px 20px;
+  min-height: 100vh;
 }
+
 
 .container {
   overflow: hidden;
